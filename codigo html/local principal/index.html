@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevStore | Sua Loja de Tecnologia</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="index.html">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1><a href="index.html">Dev<span>Store</span></a></h1>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Digite o que você procura...">
+                <button type="button">Buscar</button>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="#vitrine">Produtos</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="cart-status">
+                <span class="cart-icon">🛒</span>
+                <span id="cart-counter">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <section class="hero-banner">
+            <div class="banner-text">
+                <h2>As Melhores Ofertas em Tecnologia</h2>
+                <p>Atualize seu setup hoje mesmo com frete grátis para todo o Brasil.</p>
+                <a href="#vitrine" class="btn-primary">Confira Agora</a>
+            </div>
+        </section>
+
+        <section id="vitrine" class="products-section">
+            <div class="section-title">
+                <h2>Produtos em Destaque</h2>
+            </div>
+
+            <div class="products-grid">
+                
+                <article class="product-card">
+                    <img src="../imagem/image1.png" alt="Teclado Mecânico RGB">
+                    <div class="product-info">
+                        <h3>Teclado Mecânico RGB</h3>
+                        <p class="product-description">Switches azuis, iluminação personalizável e anti-ghosting.</p>
+                        <div class="product-price">
+                            <span class="price-old">R$ 350,00</span>
+                            <span class="price-current">R$ 249,90</span>
+                        </div>
+                        <a href="produto.html?id=1" class="btn-add-cart" style="display: block; text-align: center;">Ver Detalhes</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="../imagem/image2.png" alt="Mouse Gamer 16000 DPI">
+                    <div class="product-info">
+                        <h3>Mouse Gamer Wireless</h3>
+                        <p class="product-description">Sensor óptico de alta precisão e bateria de longa duração.</p>
+                        <div class="product-price">
+                            <span class="price-old">R$ 299,00</span>
+                            <span class="price-current">R$ 199,90</span>
+                        </div>
+                        <a href="produto.html?id=2" class="btn-add-cart" style="display: block; text-align: center;">Ver Detalhes</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="../imagem/image3.png" alt="Headset Gamer 7.1 Surround">
+                    <div class="product-info">
+                        <h3>Headset 7.1 Surround</h3>
+                        <p class="product-description">Isolamento acústico premium e microfone removível.</p>
+                        <div class="product-price">
+                            <span class="price-old">R$ 450,00</span>
+                            <span class="price-current">R$ 320,00</span>
+                        </div>
+                        <a href="produto.html?id=3" class="btn-add-cart" style="display: block; text-align: center;">Ver Detalhes</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="../imagem/image4.png" alt="Monitor Gamer 144Hz">
+                    <div class="product-info">
+                        <h3>Monitor Gamer 144Hz 1ms</h3>
+                        <p class="product-description">Tela IPS de 24 polegadas com tecnologia FreeSync.</p>
+                        <div class="product-price">
+                            <span class="price-old">R$ 1.200,00</span>
+                            <span class="price-current">R$ 989,00</span>
+                        </div>
+                        <a href="produto.html?id=4" class="btn-add-cart" style="display: block; text-align: center;">Ver Detalhes</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 DevStore Tecnologia Ltda. Todos os direitos reservados.</p>
+            <p>Atividade Acadêmica MAPA - Programação Front End.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

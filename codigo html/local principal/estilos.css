@@ -1,0 +1,414 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E RESETS (Base)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO (Uso de Flexbox para Alinhamento)
+   ========================================================================== */
+.main-header {
+    background-color: #131921; /* Azul escuro inspirado em e-commerces */
+    color: #ffffff;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap; /* Permite quebra de linha em telas muito pequenas */
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo h1 span {
+    color: #ff9900; /* Destaque em laranja */
+}
+
+/* Barra de Busca */
+.search-box {
+    display: flex;
+    flex: 1;
+    max-width: 500px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.search-box button {
+    background-color: #ff9900;
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.search-box button:hover {
+    background-color: #e68a00;
+}
+
+/* Menu de Navegação */
+.main-nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover {
+    color: #ff9900;
+}
+
+/* Contador do Carrinho */
+.cart-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #232f3e;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#cart-counter {
+    background-color: #ff9900;
+    color: #131921;
+    padding: 2px 8px;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   3. BANNER PRINCIPAL (Hero Banner)
+   ========================================================================== */
+.hero-banner {
+    background: linear-gradient(135deg, #232f3e 0%, #131921 100%);
+    color: #ffffff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.banner-text h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.banner-text p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: #ccc;
+}
+
+.btn-primary {
+    background-color: #ff9900;
+    color: #131921;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #e68a00;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. VITRINE DE PRODUTOS (Uso de CSS Grid)
+   ========================================================================== */
+.products-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/* Configuração do Grid para Desktop (4 colunas iguais) */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* Card Individual de Produto */
+.product-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efeito Hover pedido no relatório técnico */
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #eaeaea;
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Garante que os botões fiquem alinhados embaixo */
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.product-price {
+    margin-bottom: 15px;
+}
+
+.price-old {
+    font-size: 13px;
+    text-decoration: line-through;
+    color: #999;
+    display: block;
+}
+
+.price-current {
+    font-size: 20px;
+    font-weight: bold;
+    color: #b12704; /* Vermelho característico de preço */
+}
+
+.btn-add-cart {
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    color: #0f1111;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-add-cart:hover {
+    background-color: #f7ca00;
+}
+
+/* ==========================================================================
+   5. RODAPÉ
+   ========================================================================== */
+.main-footer {
+    background-color: #232f3e;
+    color: #eaeded;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 60px;
+}
+
+.footer-container p {
+    margin: 5px 0;
+}
+
+/* ==========================================================================
+   6. IMPLEMENTAÇÃO DE DESIGN RESPONSIVO (Media Queries)
+   ========================================================================== */
+
+/* Telas de Tablets (Até 992px) -> Transiciona para 2 colunas */
+@media (max-width: 992px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Telas de Smartphones (Até 768px) -> Transiciona para 1 coluna e reajusta topo */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .search-box {
+        width: 100%;
+        order: 3; /* Move a barra de busca para baixo no mobile */
+    }
+
+    .main-nav ul {
+        gap: 15px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr; /* Apenas 1 produto por linha */
+    }
+
+    .hero-banner {
+        padding: 40px 15px;
+    }
+
+    .banner-text h2 {
+        font-size: 24px;
+    }
+}
+/* ==========================================================================
+   7. ESTILOS EXCLUSIVOS DA SEGUNDA PÁGINA (produto.html)
+   ========================================================================== */
+
+/* Container Geral do Produto */
+.product-detail-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    background-color: #ffffff; /* Fundo branco para destacar o item, igual aos cards */
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 50px;
+}
+
+/* Área da Imagem do Produto */
+.product-detail-image {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-detail-image img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #f4f6f9; /* Fundo cinza claro combinando com o body */
+    border: 1px solid #ddd;
+    padding: 15px;
+}
+
+/* Área de Informações textuais */
+.product-detail-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tag de Estoque */
+.badge-stock {
+    color: #2dc937; /* Verde de sucesso padrão */
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Tabela de Especificações Técnicas */
+.specifications-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Cabeçalho da Tabela com o Azul Escuro da Identidade */
+.specifications-table thead th {
+    background-color: #232f3e;
+    color: #ffffff;
+    text-align: left;
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 4px 4px 0 0;
+}
+
+/* Linhas e Células da Tabela */
+.specifications-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Efeito zebrado intercalando linhas */
+.specifications-table tr:nth-child(even) {
+    background-color: #f4f6f9;
+}
+
+/* Estilo para a primeira coluna (chaves técnica) */
+.specifications-table td:first-child {
+    font-weight: bold;
+    color: #666;
+    width: 35%;
+}
+
+/* ==========================================================================
+   8. RESPONSIVIDADE PARA A SEGUNDA PÁGINA (Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .product-detail-container {
+        flex-direction: column; /* Em telas pequenas, a foto fica em cima e o texto embaixo */
+        padding: 20px;
+        margin: 20px 15px;
+    }
+
+    .product-detail-image img {
+        max-height: 280px;
+    }
+    
+    /* Faz o botão ocupar a largura inteira de forma mais confortável no celular */
+    .product-detail-info .btn-add-cart {
+        padding: 15px;
+        font-size: 16px;
+    }
+}

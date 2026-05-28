@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Produto | DevStore</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1><a href="index.html">Dev<span>Store</span></a></h1>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Digite o que você procura...">
+                <button type="button">Buscar</button>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#vitrine">Produtos</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="cart-status">
+                <span class="cart-icon">🛒</span>
+                <span id="cart-counter">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="product-detail-container">
+            
+            <div class="product-detail-image">
+                <img id="main-product-img" src="../imagem/image1.png" alt="Imagem do Produto">
+            </div>
+
+            <div class="product-detail-info">
+                <span class="badge-stock">✓ Em estoque - Envio imediato</span>
+                <h2 id="product-title">Carregando Produto...</h2>
+                
+                <div class="product-price">
+                    <span id="product-price-old" class="price-old" style="display: inline-block; margin-bottom: 5px;">R$ 0,00</span>
+                    <span id="product-price-current" class="price-current">R$ 0,00</span>
+                </div>
+
+                <p id="product-long-description" class="product-description" style="font-size: 16px; margin: 20px 0;">
+                    Buscando as especificações do produto...
+                </p>
+
+                <button class="btn-add-cart" id="btn-comprar-agora" style="padding: 15px; font-size: 16px; border-radius: 8px;">
+                    Adicionar ao Carrinho
+                </button>
+
+                <table class="specifications-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2">Ficha Técnica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Garantia</td>
+                            <td>12 meses oficial de fábrica</td>
+                        </tr>
+                        <tr>
+                            <td>Conexão</td>
+                            <td>USB / Plug and Play</td>
+                        </tr>
+                        <tr>
+                            <td>Compatibilidade</td>
+                            <td>Windows, macOS e Linux</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 DevStore Tecnologia Ltda. Todos os direitos reservados.</p>
+            <p>Atividade Acadêmica MAPA - Programação Front End.</p>
+        </div>
+    </footer>
+
+   <script>
+    // Banco de dados fictício apontando para a pasta "imagens"
+    const databaseProdutos = {
+        "1": {
+            titulo: "Teclado Mecânico RGB",
+            precoAntigo: "R$ 350,00",
+            preco: "R$ 249,90",
+            imagem: "../imagem/image1.png", // Entra na pasta imagens e pega a imagem1.png
+            descricao: "O Teclado Mecânico RGB oferece a melhor experiência para digitação e jogos. Equipado com switches azuis táteis com som de clique audível, iluminação LED customizável com múltiplos efeitos e construção robusta em metal e ABS com teclas anti-ghosting."
+        },
+        "2": {
+            titulo: "Mouse Gamer Wireless",
+            precoAntigo: "R$ 299,00",
+            preco: "R$ 199,90",
+            imagem: "../imagem/image2.png", // Caminho para o mouse
+            descricao: "Esqueça os cabos com o Mouse Gamer Wireless de ultra precisão. Possui sensor óptico avançado ajustável até 16.000 DPI, conexões sem latência de 1ms, bateria recarregável com autonomia de até 60 hours e switches mecânicos de alta durabilidade."
+        },
+        "3": {
+            titulo: "Headset 7.1 Surround",
+            precoAntigo: "R$ 450,00",
+            preco: "R$ 320,00",
+            imagem: "../imagem/image3.png", // Caminho para o headset
+            descricao: "Sinta a imersão total nos seus jogos e filmes. Este Headset conta com drivers de 50mm otimizados, som surround virtual 7.1 para localização espacial precisa, almofadas com espuma de memória de alta densidade e microfone removível com cancelamento de ruído."
+        },
+        "4": {
+            titulo: "Monitor Gamer 144Hz 1ms",
+            precoAntigo: "R$ 1.200,00",
+            preco: "R$ 989,00",
+            imagem: "../imagem/image4.png", // Caminho para o monitor
+            descricao: "Fluidez absoluta para suas gameplays. O Monitor Gamer traz uma tela IPS de 24 polegadas Full HD com taxa de atualização de 144Hz e tempo de resposta de 1ms. Compatível com AMD FreeSync e NVIDIA G-Sync para eliminar cortes na imagem."
+        }
+    };
+
+    // Captura o parâmetro ID enviado pela URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const produtoId = urlParams.get('id');
+
+    // Se o produto existir no banco de dados, injeta as informações e a imagem da pasta correspondente
+    if (produtoId && databaseProdutos[produtoId]) {
+        const dados = databaseProdutos[produtoId];
+        
+        document.getElementById('product-title').innerText = dados.titulo;
+        document.getElementById('product-price-old').innerText = dados.precoAntigo;
+        document.getElementById('product-price-current').innerText = dados.preco;
+        document.getElementById('product-long-description').innerText = dados.descricao;
+        
+        // Altera o SRC para o caminho da pasta (ex: imagens/imagem1.png)
+        const campoImagem = document.getElementById('main-product-img');
+        campoImagem.src = dados.imagem;
+        campoImagem.alt = dados.titulo;
+
+        document.title = `${dados.titulo} | DevStore`;
+    } else {
+        document.getElementById('product-title').innerText = "Produto Não Encontrado";
+    }
+
+    // Lógica de interatividade do botão "Adicionar ao Carrinho"
+    const btnComprar = document.getElementById('btn-comprar-agora');
+    const cartCounter = document.getElementById('cart-counter');
+    
+    btnComprar.addEventListener('click', () => {
+        cartCounter.innerText = "1";
+        btnComprar.innerText = "✓ Adicionado com Sucesso!";
+        btnComprar.style.backgroundColor = "#2dc937";
+        btnComprar.style.borderColor = "#25a22c";
+        btnComprar.style.color = "#fff";
+        btnComprar.disabled = true;
+        
+        cartCounter.style.transform = 'scale(1.3)';
+        setTimeout(() => cartCounter.style.transform = 'scale(1)', 300);
+    });
+</script>
+</body>
+</html>>
